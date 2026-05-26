@@ -1,0 +1,9 @@
+ccxt
+pandas
+numpy
+ta
+anthropic
+python-dotenv
+schedule
+jsonschema
+requests

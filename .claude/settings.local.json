@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:PYTHONUTF8=\"1\"; cd c:\\\\Users\\\\rafay\\\\claude-bot; python rule_engine.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python data_collector.py 2>&1 | Select-Object -First 60)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python data_collector.py 2>&1 | Select-Object -First 25)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python _test_get_symbols.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python rule_engine.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python results.py 2>&1 | Select-Object -Last 35)",
+      "PowerShell($env:PYTHONUTF8=\"1\"; cd C:\\\\Users\\\\rafay\\\\claude-bot; python -c \"from macro_analyst import MacroAnalyst; m = MacroAnalyst\\(\\); print\\('detect_volatility_regime exists:', hasattr\\(m, 'detect_volatility_regime'\\)\\); print\\('Returns:', m.detect_volatility_regime\\({}\\)\\)\")",
+      "PowerShell($env:PYTHONUTF8=\"1\"; cd C:\\\\Users\\\\rafay\\\\claude-bot; python rule_engine.py 2>&1)",
+      "PowerShell($env:PYTHONUTF8=\"1\"; cd C:\\\\Users\\\\rafay\\\\claude-bot; python check_signals.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1 | Select-Object -First 60)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1 | Select-Object -First 70)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_capacity.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python results.py 2>&1 | Select-Object -First 50)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python -c \"import ast; ast.parse\\(open\\('main.py'\\).read\\(\\)\\); print\\('main.py: OK'\\)\")",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; $env:RUN_INTERVAL_MINUTES=\"9999\"; $job = Start-Job -ScriptBlock { Set-Location c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; $env:RUN_INTERVAL_MINUTES=\"9999\"; python main.py 2>&1 }; Start-Sleep -Seconds 45; $output = Receive-Job $job; Stop-Job $job; Remove-Job $job; $output | Select-Object -First 60)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; $proc = Start-Process python -ArgumentList \"main.py\" -PassThru -RedirectStandardOutput \".\\\\logs\\\\test_run_stdout.txt\" -RedirectStandardError \".\\\\logs\\\\test_run_stderr.txt\" -NoNewWindow; Start-Sleep -Seconds 50; if \\(-not $proc.HasExited\\) { $proc.Kill\\(\\) }; Get-Content \".\\\\logs\\\\test_run_stdout.txt\" -ErrorAction SilentlyContinue | Select-Object -First 60; Get-Content \".\\\\logs\\\\test_run_stderr.txt\" -ErrorAction SilentlyContinue | Select-Object -First 20)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; Get-Content logs\\\\system_log.json -Tail 30 | ForEach-Object { try { $_ | ConvertFrom-Json | Select-Object -ExpandProperty ts, event, data } catch { $_ } })",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1 | Select-Object -Last 30)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python test_sl_fix.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_long.py 5 2>&1 | Select-Object -First 30)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1 | Select-Object -First 20)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python check_signals.py 2>&1 | Select-Object -First 35)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python -c \"import main; print\\('main.py imports OK'\\)\" 2>&1)",
+      "PowerShell(cd c:\\\\Users\\\\rafay\\\\claude-bot; $env:PYTHONUTF8=\"1\"; python -c \"import trade_executor; print\\('trade_executor.py imports OK'\\)\" 2>&1)"
+    ]
+  }
+}
